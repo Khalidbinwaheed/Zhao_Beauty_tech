@@ -10,8 +10,8 @@ dotenv.config(); // Default (CWD)
 dotenv.config({ path: join(__dirname, '../.env') }); // Project root
 
 import express from 'express';
-import mongoose from 'mongoose';
 import cors from 'cors';
+import connectDB from './db.js';
 import authRoutes from './routes/auth.js';
 import productRoutes from './routes/products.js';
 import categoryRoutes from './routes/categories.js';
@@ -23,34 +23,28 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+// Ensure Database is connected (Vercel/Serverless compatible)
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    console.error('Database connection failed:', error.message);
+    res.status(500).json({ message: 'Database connection failed. Please check IP whitelisting.' });
+  }
+});
+
 // Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/products', productRoutes);
 app.use('/api/categories', categoryRoutes);
 app.use('/api/orders', orderRoutes);
 
-// Database connection
+// Database connection status check (for logs)
 const MONGODB_URI = process.env.MONGODB_URI;
-
-console.log('MONGODB_URI status:', MONGODB_URI ? 'Defined' : 'UNDEFINED');
-
 if (!MONGODB_URI) {
   console.error('FATAL ERROR: MONGODB_URI is not defined in .env');
-  process.exit(1);
 }
-
-// Disable buffering to stop the 10s wait for connection
-mongoose.set('bufferCommands', false);
-
-console.log('Attempting to connect to MongoDB Atlas...');
-mongoose.connect(MONGODB_URI)
-  .then(() => console.log('✅ Connected to MongoDB Atlas'))
-  .catch((err) => {
-    console.error('❌ MongoDB connection error:', err.message);
-    if (err.name === 'MongooseServerSelectionError') {
-      console.error('TIP: Make sure your IP address is whitelisted in MongoDB Atlas!');
-    }
-  });
 
 if (process.env.NODE_ENV !== 'production' || !process.env.VERCEL) {
   const PORT = process.env.PORT || 5000;
