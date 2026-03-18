@@ -21,9 +21,10 @@ export default function AuthPage({ onNavigate, initialMode = 'login' }: AuthPage
   });
 
   useEffect(() => {
-    if (initialMode === 'signup') setIsLogin(false);
-    
-    // Load remembered email
+    setIsLogin(initialMode === 'login');
+  }, [initialMode]);
+
+  useEffect(() => {
     const savedEmail = localStorage.getItem('remembered_email');
     if (savedEmail) {
       setFormData(prev => ({ ...prev, email: savedEmail }));

@@ -138,10 +138,10 @@ export default function Navbar({ onNavigate, currentPage }: NavbarProps) {
               </div>
             ) : (
               <button
-                onClick={() => onNavigate('login', 'signup')}
-                className="px-10 py-3.5 rounded-xl bg-blue-900 text-white text-sm font-black shadow-[0_10px_25px_-5px_rgba(30,58,138,0.5)] hover:shadow-[0_15px_30px_-5px_rgba(30,58,138,0.6)] hover:bg-blue-800 transition-all active:scale-95"
+                onClick={() => onNavigate('login')}
+                className="px-8 py-3.5 rounded-xl bg-blue-900 text-white text-sm font-black shadow-[0_10px_25px_-5px_rgba(30,58,138,0.5)] hover:shadow-[0_15px_30px_-5px_rgba(30,58,138,0.6)] hover:bg-blue-800 transition-all active:scale-95"
               >
-                Sign Up
+                Sign In
               </button>
             )}
           </div>
@@ -240,12 +240,12 @@ export default function Navbar({ onNavigate, currentPage }: NavbarProps) {
               ) : (
                 <button
                   onClick={() => {
-                    onNavigate('login', 'signup');
+                    onNavigate('login');
                     setIsMenuOpen(false);
                   }}
                   className="w-full h-14 rounded-2xl bg-blue-900 text-white font-black shadow-xl"
                 >
-                  Sign Up
+                  Sign In
                 </button>
               )}
             </div>
