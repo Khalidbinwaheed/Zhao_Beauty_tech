@@ -36,9 +36,9 @@ A modern, production-ready e-commerce website for Zhao Beauty Tech, a profession
 - Vite (build tool)
 
 ### Backend
-- Supabase (PostgreSQL database)
-- Supabase Auth (authentication)
-- Row Level Security (RLS) policies
+- Node.js & Express
+- MongoDB (Mongoose)
+- JWT Authentication
 
 ## Database Schema
 
@@ -54,7 +54,7 @@ A modern, production-ready e-commerce website for Zhao Beauty Tech, a profession
 
 ### Prerequisites
 - Node.js 18+ installed
-- Supabase account (database is pre-configured)
+- MongoDB instance (local or Atlas)
 
 ### Installation
 
@@ -65,7 +65,7 @@ npm install
 
 2. Set up environment variables:
 
-See `ENV_SETUP.md` for the exact required variables and an example `.env`.
+See `.env.example` for the exact required variables.
 
 3. Start the development server:
 ```bash
@@ -87,7 +87,7 @@ npm run build
 5. Track orders in "My Orders" section
 
 ### Admin Flow
-1. Create an admin account (set `is_admin = true` in profiles table)
+1. Create an admin account (set `isAdmin: true` in user document)
 2. Access admin dashboard from user menu
 3. Manage products: add, edit, or delete products
 4. Manage orders: view and update order status
@@ -102,11 +102,10 @@ The database comes pre-populated with:
 
 ## Security
 
-- Row Level Security (RLS) enabled on all tables
-- Admin-only access for product and category management
-- User-specific access for orders and cart
-- Public read access for products and categories
-- Secure authentication with Supabase Auth
+- JWT-based authentication
+- Protected API routes
+- Admin-only access for management sections
+- Secure password hashing with bcryptjs
 
 ## Payment Methods
 
@@ -155,7 +154,6 @@ src/
 │   ├── AuthContext.tsx  # Authentication state
 │   └── CartContext.tsx  # Shopping cart state
 ├── lib/                 # Utilities
-│   ├── supabase.ts      # Supabase client
 │   └── types.ts         # TypeScript types
 ├── pages/               # Page components
 │   ├── HomePage.tsx

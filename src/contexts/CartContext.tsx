@@ -40,7 +40,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
     }
   }, [items, isInitialLoad]);
 
-  // Supabase sync removed - using localStorage
 
   const addToCart = (product: Product, quantity: number = 1) => {
     setItems((current) => {
