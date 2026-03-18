@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply antialiased;
+  }
+
+  html, body {
+    @apply overflow-x-hidden;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply text-gray-900;
+    width: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+      'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+      sans-serif;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    @apply transition-all duration-200;
+  }
+}
+
+@layer utilities {
+  .glass-morphism {
+    @apply backdrop-blur-2xl bg-white/60 border border-white/40 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)];
+  }
+
+  .glass-morphism-dark {
+    @apply backdrop-blur-2xl bg-blue-900/30 border border-white/10 shadow-2xl;
+  }
+
+  .ios-glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+
+  .ios-glass-dark {
+    background: rgba(30, 58, 138, 0.6);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-blue-900 via-blue-600 to-cyan-500 bg-clip-text text-transparent;
+  }
+
+  .brand-glow {
+    filter: drop-shadow(0 0 8px rgba(30, 58, 138, 0.3));
+    transition: filter 0.3s ease;
+  }
+
+  .brand-glow:hover {
+    filter: drop-shadow(0 0 12px rgba(30, 58, 138, 0.5));
+  }
+}
+
+@keyframes spring {
+  0% { transform: scale(0.95); }
+  50% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+
+.animate-spring {
+  animation: spring 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fadeInRight {
+  animation: fadeInRight 0.3s ease-out forwards;
+}
+
+.hover-glass {
+  @apply transition-all duration-300;
+}
+
+.hover-glass:hover {
+  @apply bg-white/80 border-white/60 shadow-xl -translate-y-1 scale-[1.02];
+}
+
+.premium-shadow {
+  box-shadow: 0 20px 40px -15px rgba(30, 58, 138, 0.15);
+}
+
+/* Custom Scrollbar for iOS feel */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(30, 58, 138, 0.2);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(30, 58, 138, 0.4);
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 8s linear infinite;
+}
